@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse Fold · Alert review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5% 50px;max-width:1160px;background:#101723;color:#f2f5fa;font:16px/1.5 system-ui}
+header,.row,summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #334055;padding:22px 0}strong{font-size:22px;letter-spacing:-1px}
+small,code{font:13px/1.6 monospace;color:#9fe5dc}h1{font-size:clamp(31px,5vw,48px);line-height:1.1;margin:32px 0 8px;letter-spacing:-1.5px}
+p{color:#bcc9dc;margin:6px 0 18px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+section div,details{background:#192437;border:1px solid #334055;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+section div{color:#bfcbdf;font-size:14px}b{display:block;color:white;font-size:30px}details{margin:12px 0}
+summary,button{cursor:pointer}summary{font-weight:650}summary:after{content:'+';color:#9fe5dc}details[open] summary:after{content:'−'}
+article{display:grid;grid-template-columns:130px 1fr;gap:8px;border-top:1px solid #344257;padding:10px 0}
+em{font:12px monospace;padding:5px 8px;background:#473927;color:#ffdb96;border-radius:6px}
+.hot{background:#512f40;color:#ffb4c4}button,a{background:#9fe5dc;color:#0e2434;border:0;border-radius:8px;padding:10px 15px;font:bold 14px system-ui;text-decoration:none}
+a{color:#9fe5dc;background:#23394b}textarea{width:100%;margin:14px 0;background:#0c1420;color:white;padding:10px}
+@media(max-width:600px){article{grid-template-columns:1fr}section div{padding:10px;font-size:12px}summary{justify-content:flex-start}}
+</style>
+<header><strong>⟋⟍ Pulse Fold</strong><small>LOCAL REPLAY / {{ 'SYNTHETIC' if sample else 'CUSTOM' }}</small><a href="/">Reset demo</a></header>
+<h1>On-call handover</h1><p>Review related alerts together. All originals retained. Times in UTC.</p>
+<section><div>Events<b>{{count}}</b></div><div>Exact groups<b>{{exact}}</b></div><div>NLP groups<b style="color:#9fe5dc">{{groups|length}}</b></div></section>
+<form method="post"><details><summary>Paste CSV to replay another shift</summary>
+<textarea aria-label="Alert CSV" rows="9" name="data">{{source}}</textarea>
+<button>Rebuild groups</button></details></form>
+<div class="row"><h2>Review queue</h2><form method="post"><textarea hidden name="data">{{source}}</textarea><button name="action" value="export">Export JSON ↓</button></form></div>
+{% for g in groups %}{% set e=g.events[0] %}
+<details {% if loop.first %}open{% endif %}><summary><em class="{{'hot' if g.critical else ''}}">{{'CRITICAL' if g.critical else 'WARNING'}}</em>
+{{e.service}} · {{e.region}} · {{e.environment}} <small>{{e.state}} / {{g.events|length}} events</small></summary>
+<p>Shared terms · {{g.terms|join(' · ') or 'none'}}</p>
+{% for item in g.events %}<article><code>{{item.time[:10]}}<br>{{item.time[11:19]}} · {{item.id}}</code><div>{{item.message}}<br><small>{{item.severity}}</small></div></article>{% endfor %}
+</details>{% endfor %}
+<p>Groups suggest related messages. Verify root cause before taking action.</p></html>

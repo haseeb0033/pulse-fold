@@ -1,0 +1,8 @@
+id,time,service,environment,region,state,severity,message
+P1,2026-12-30T09:00:00+05:00,Checkout,prod,Karachi,firing,warning,DB pool exhausted pod=api-01
+P2,2026-12-30T09:01:00+05:00,Checkout,prod,Karachi,firing,critical,Database pool full pod=api-03
+P3,2026-12-30T09:02:00+05:00,Checkout,prod,Karachi,firing,warning,DB pool saturated pod=api-04
+P4,2026-12-30T09:03:00+05:00,Checkout,prod,Lahore,firing,warning,Database pool full
+P5,2026-12-30T09:04:00+05:00,Checkout,prod,Karachi,resolved,warning,Database pool full
+P6,2026-12-30T09:04:30+05:00,Search,prod,Lahore,firing,warning,Request latency 300ms
+P7,2026-12-30T09:05:00+05:00,Search,prod,Lahore,firing,warning,Slow request latency 450ms
