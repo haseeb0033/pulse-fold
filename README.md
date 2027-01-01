@@ -1,5 +1,7 @@
 # Pulse Fold
 
+[Launch the live browser demo](https://haseeb0033.github.io/pulse-fold/) • Original Python grouping engine via Pyodide; synthetic CSV, edit/reset and JSON export, client-only. First load downloads the pinned browser runtime from CDN. Use sanitized input only. The desktop Flask version remains unchanged.
+
 **A local alert review desk for on-call handovers.** Group repeated notifications across pods while keeping each event available for inspection. Compare exact matching against a text-based grouping strategy before changing any monitoring rules.
 
 ![Running Pulse Fold demo with the synthetic Karachi checkout incident expanded](docs/desktop.png)
